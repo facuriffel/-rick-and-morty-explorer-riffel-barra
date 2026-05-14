@@ -16,10 +16,27 @@
         <button id="btn-siguiente">Siguiente</button>
         <span id="info-pagina"></span>
     
+    <select id="filtro-estado">
+        <option value="">Todos los estados</option>
+        <option value="alive">Vivo (Alive)</option>
+        <option value="dead">Muerto (Dead)</option>
+        <option value="unknown">Desconocido (Unknown)</option>
+    </select>
+
+    <button id="btn-buscar">Buscar</button>
+</section>
+
+    <div id="contenedor-personajes"></div>
+
+    <div class="paginacion">
+        <button id="btn-anterior">Anterior</button>
+        <button id="btn-siguiente">Siguiente</button>
+        <span id="info-pagina"></span>
+    </div>
 
     
     <script src="js/api.js"></script>
-    <script src="js/ui.js"></script> 
+    <script src="js/ui.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
