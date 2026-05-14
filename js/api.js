@@ -1,18 +1,31 @@
 
-const obtenerDatos = async (numeroPagina) => {
+const obtenerDatos = async (numeroPagina, nombre = '', estado = '') => {
     try {
-        const response = await fetch(`https://rickandmortyapi.com/api/character?page=${numeroPagina}`);
+        // 1. Arrancamos con la URL base y la página
+        let url = `https://rickandmortyapi.com/api/character?page=${numeroPagina}`;
         
+        // 2. Si el usuario escribió un nombre, lo concatenamos a la URL
+        if (nombre !== '') {
+            url += `&name=${nombre}`;
+        }
+        
+        // 3. Si el usuario eligió un estado, lo concatenamos
+        if (estado !== '') {
+            url += `&status=${estado}`;
+        }
+
+        const response = await fetch(url);
+        
+        // El resto de tu función queda EXACTAMENTE IGUAL
         if (!response.ok) {
-            // Si la respuesta no es OK, forzamos un error para saltar directo al bloque catch
             throw new Error(`Error HTTP: ${response.status}`);
         }
         
         const data = await response.json();
-
-        return data;
+        return data; 
     
     } catch (error) {
         console.error('Error al obtener los datos:', error);
         return null;
-    }};
+    }
+};
