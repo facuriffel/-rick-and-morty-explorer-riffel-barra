@@ -1,16 +1,33 @@
 
 let paginaActual = 1;
-
+let nombreActual = '';
+let estadoActual = '';
 
 
 const cargarPersonajes = async () => {
-    
-    const datos = await obtenerDatos(paginaActual);
+   
+    const datos = await obtenerDatos(paginaActual, nombreActual, estadoActual);
     
     if (datos) {
-        console.log("Datos de la página", paginaActual, ":", datos);
+        renderizarTarjetas(datos.results);
+        actualizarPaginacion(datos.info, paginaActual);
     }
 };
+
+
+document.getElementById('btn-buscar').addEventListener('click', () => {
+    
+    nombreActual = document.getElementById('filtro-nombre').value;
+    estadoActual = document.getElementById('filtro-estado').value;
+    
+    
+    paginaActual = 1;
+    
+    
+    cargarPersonajes();
+});
+
+
 
 document.getElementById('btn-siguiente').addEventListener('click', () => {
     paginaActual++;
