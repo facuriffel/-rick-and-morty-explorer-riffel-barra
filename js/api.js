@@ -4,7 +4,6 @@ const obtenerDatos = async (numeroPagina) => {
         const response = await fetch(`https://rickandmortyapi.com/api/character?page=${numeroPagina}`);
         
         if (!response.ok) {
-            // Si la respuesta no es OK, forzamos un error para saltar directo al bloque catch
             throw new Error(`Error HTTP: ${response.status}`);
         }
         

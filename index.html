@@ -4,19 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aplicacion de Rick y Morty</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
+    <header>
+        <h1>Ejercicio Rick y Morty </h1>
+    </header>
+    
+
+    <section id="seccion-filtros" style="margin-bottom: 20px; text-align: center;">
+    <input type="text" id="filtro-nombre" placeholder="Buscar por nombre (ej: Rick)...">
+    
+    <select id="filtro-estado">
+        <option value="">Todos los estados</option>
+        <option value="alive">Vivo (Alive)</option>
+        <option value="dead">Muerto (Dead)</option>
+        <option value="unknown">Desconocido (Unknown)</option>
+    </select>
+
+    <button id="btn-buscar">Buscar</button>
+</section>
+
     <div id="contenedor-personajes"></div>
 
-    <button id="btn-anterior">Anterior</button>
-    <button id="btn-siguiente">Siguiente</button>
-    <span id="info-pagina"></span>
-    
+    <div class="paginacion">
+        <button id="btn-anterior">Anterior</button>
+        <button id="btn-siguiente">Siguiente</button>
+        <span id="info-pagina"></span>
+    </div>
 
     
     <script src="js/api.js"></script>
-    <script src="js/ui.js"></script> 
+    <script src="js/ui.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
